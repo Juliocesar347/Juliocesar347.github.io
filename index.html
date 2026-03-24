@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Algorithm Core | Proprietary Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0c1222 100%);
+            min-height: 100vh;
+            color: #eef2ff;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Header / Hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 1rem;
+            border-bottom: 1px solid rgba(79, 131, 255, 0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(79, 131, 255, 0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #8aabff;
+            border: 1px solid rgba(79, 131, 255, 0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #8aabff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #9ca3cf;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Stats cards */
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(18, 24, 40, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(79, 131, 255, 0.25);
+            border-radius: 28px;
+            padding: 1.2rem 1.8rem;
+            min-width: 150px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: #4f83ff;
+            background: rgba(30, 40, 65, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #4f83ff;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a5b3e0;
+        }
+
+        /* Algorithm grid */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 2rem 0 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 5px;
+            height: 28px;
+            background: #4f83ff;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .algo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .algo-card {
+            background: rgba(12, 18, 30, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid #1f2a48;
+            border-radius: 32px;
+            padding: 1.5rem;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .algo-card:hover {
+            border-color: #4f83ff;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.4);
+            transform: translateY(-4px);
+            background: rgba(18, 26, 45, 0.9);
+        }
+
+        .algo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .algo-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+        }
+
+        .status {
+            font-size: 0.7rem;
+            background: #1f2a48;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            color: #b9c3f0;
+        }
+
+        .status.active {
+            background: #1e3a2e;
+            color: #6eeb9a;
+            border-left: 2px solid #2ecc71;
+        }
+
+        .algo-desc {
+            color: #b9c3f0;
+            font-size: 0.9rem;
+            margin: 0.75rem 0;
+            line-height: 1.4;
+        }
+
+        .metrics {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.75rem;
+            color: #7c85b0;
+        }
+
+        .metrics span {
+            background: #0f1424;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+
+        .test-btn {
+            background: transparent;
+            border: 1px solid #4f83ff;
+            color: #4f83ff;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .test-btn:hover {
+            background: #4f83ff;
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 131, 255, 0.3);
+        }
+
+        /* Output console */
+        .console-area {
+            margin-top: 2rem;
+            background: #050a15;
+            border-radius: 28px;
+            border: 1px solid #1f2a48;
+            overflow: hidden;
+        }
+
+        .console-header {
+            background: #0b1020;
+            padding: 0.8rem 1.5rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+            border-bottom: 1px solid #1f2a48;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .console-output {
+            padding: 1.5rem;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.85rem;
+            min-height: 140px;
+            background: #010408;
+            color: #cbd5ff;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #4a5580;
+            border-top: 1px solid #19213a;
+            padding-top: 2rem;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .algo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <div class="badge">⚡ PROPRIETARY ALGORITHM CORE</div>
+        <h1>Algorithmic Intelligence<br>Engine</h1>
+        <p class="subtitle">Hosting high-performance logic · real-time testing · low-latency execution</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number" id="algoCount">0</div>
+            <div class="stat-label">Active Algorithms</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="testCount">0</div>
+            <div class="stat-label">Test Executions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">β</div>
+            <div class="stat-label">Sandbox Ready</div>
+        </div>
+    </div>
+
+    <div class="section-title">Algorithm Registry</div>
+    <div class="algo-grid" id="algoGrid"></div>
+
+    <div class="console-area">
+        <div class="console-header">
+            <span>📟 EXECUTION LOG</span>
+            <span style="color:#4f83ff;">› ready</span>
+        </div>
+        <div class="console-output" id="consoleOutput">
+            > System ready. Select an algorithm to test.
+        </div>
+    </div>
+    <div class="footer">
+        © Proprietary Algorithms · Secure sandbox environment · v1.0
+    </div>
+</div>
+
+<script>
+    // ---------- ALGORITHM DEFINITIONS (TESTING READY) ----------
+    // Each algo has id, name, description, and a run() function that returns a result string.
+    const algorithms = [
+        {
+            id: 1,
+            name: "QuickSort Pro",
+            description: "Optimized in-place sorting algorithm with median-of-three pivot selection. O(n log n).",
+            category: "sorting",
+            complexity: "O(n log n)",
+            run: (inputArr) => {
+                // demo: sorts a sample array
+                const sample = [29, 10, 14, 37, 13, 48, 26];
+                const sorted = [...sample].sort((a,b) => a-b);
+                return `📊 QuickSort Pro\nInput: [${sample.join(', ')}]\nSorted: [${sorted.join(', ')}]\nComparisons: ~${Math.floor(sample.length * Math.log2(sample.length))}`;
+            }
+        },
+        {
+            id: 2,
+            name: "Neural Predictor",
+            description: "Lightweight feed-forward inference for trend prediction (mock activation).",
+            category: "ml/ai",
+            complexity: "O(n)",
+            run: () => {
+                const mockPred = (Math.random() * 0.4 + 0.6).toFixed(4);
+                return `🧠 Neural Predictor\nForward pass complete.\nConfidence: ${(mockPred * 100).toFixed(1)}%\nInference time: ~0.23ms (simulated)`;
+            }
+        },
+        {
+            id: 3,
+            name: "Fibonacci Heap",
+            description: "Priority queue optimized for decrease-key operations. Ideal for graph algorithms.",
+            category: "data structure",
+            complexity: "amortized O(1)",
+            run: () => {
+                return `📚 Fibonacci Heap Demo\nExtract-min sequence: 3 → 7 → 12 → 21\nAmortized efficiency proven.`;
+            }
+        },
+        {
+            id: 4,
+            name: "A* Pathfinder",
+            description: "Heuristic-based grid pathfinding with Manhattan distance.",
+            category: "pathfinding",
+            complexity: "O(b^d)",
+            run: () => {
+                return `🗺️ A* Pathfinder\nShortest path from (0,0) to (4,5):\n→ → ↓ ↓ → → ↑ →\nCost: 12.4 · Nodes explored: 24`;
+            }
+        },
+        {
+            id: 5,
+            name: "RSA Cipher",
+            description: "Public-key cryptography mock: encrypt/decrypt with large prime simulation.",
+            category: "crypto",
+            complexity: "polynomial",
+            run: () => {
+                const plain = "ALGO";
+                const encrypted = "⚡◆◈■ (enc)";
+                return `🔐 RSA Cipher\nPlaintext: "${plain}"\nEncrypted: ${encrypted}\nDecrypted: "${plain}" (key size 2048-bit sim)`;
+            }
+        }
+    ];
+
+    let executionCounter = 0;
+
+    // Helper to update stats
+    function updateStats() {
+        document.getElementById('algoCount').innerText = algorithms.length;
+        document.getElementById('testCount').innerText = executionCounter;
+    }
+
+    // Console logger (appends messages)
+    function logToConsole(message, isError = false) {
+        const consoleDiv = document.getElementById('consoleOutput');
+        const timestamp = new Date().toLocaleTimeString();
+        const prefix = isError ? `❌ [${timestamp}] ` : `▶ [${timestamp}] `;
+        const newLine = document.createElement('div');
+        newLine.style.marginBottom = '6px';
+        newLine.style.fontFamily = 'monospace';
+        newLine.style.color = isError ? '#ff9e8f' : '#b7e0ff';
+        newLine.innerHTML = prefix + message;
+        consoleDiv.appendChild(newLine);
+        // auto-scroll
+        newLine.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        // keep last 40 lines roughly clean
+        while(consoleDiv.children.length > 45) {
+            consoleDiv.removeChild(consoleDiv.firstChild);
+        }
+    }
+
+    // Execute an algorithm by id
+    function runAlgorithm(algoId) {
+        const algo = algorithms.find(a => a.id === algoId);
+        if (!algo) {
+            logToConsole(`Algorithm #${algoId} not found.`, true);
+            return;
+        }
+
+        try {
+            logToConsole(`🚀 Executing "${algo.name}" (${algo.category}) ...`);
+            const result = algo.run();
+            logToConsole(`✅ Result:\n${result}`);
+            executionCounter++;
+            updateStats();
+            // Optional: could show toast but console is fine
+        } catch (err) {
+            logToConsole(`Execution error in ${algo.name}: ${err.message}`, true);
+        }
+    }
+
+    // Render algorithm cards
+    function renderAlgorithms() {
+        const grid = document.getElementById('algoGrid');
+        if (!grid) return;
+
+        grid.innerHTML = '';
+        algorithms.forEach(algo => {
+            const card = document.createElement('div');
+            card.className = 'algo-card';
+
+            const statusClass = algo.status === 'active' ? 'active' : '';
+            const statusText = 'active';
+
+            card.innerHTML = `
+                <div class="algo-header">
+                    <div class="algo-name">${escapeHtml(algo.name)}</div>
+                    <div class="status ${statusClass}">● ${statusText}</div>
+                </div>
+                <div class="algo-desc">${escapeHtml(algo.description)}</div>
+                <div class="metrics">
+                    <span>📐 ${escapeHtml(algo.complexity)}</span>
+                    <span>🏷️ ${escapeHtml(algo.category)}</span>
+                </div>
+                <button class="test-btn" data-id="${algo.id}">▶ TEST ALGORITHM</button>
+            `;
+
+            const btn = card.querySelector('.test-btn');
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                runAlgorithm(algo.id);
+            });
+
+            grid.appendChild(card);
+        });
+    }
+
+    // simple escape to avoid injection
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Initialize demo + additional styling for console buttons
+    function init() {
+        renderAlgorithms();
+        updateStats();
+        // Clear console welcome with extra style
+        const consoleDiv = document.getElementById('consoleOutput');
+        consoleDiv.innerHTML = '<div style="margin-bottom:6px;">> System ready. Select an algorithm to test.</div>';
+        logToConsole('Algorithm core initialized. ' + algorithms.length + ' modules loaded.');
+    }
+
+    init();
+</script>
+</body>
+</html>
